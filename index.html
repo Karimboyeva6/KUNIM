@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KUNIM — Kunimni tartibga solaman</title>
+    <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#eadcf5">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -226,5 +228,15 @@
 </div>
 
 <script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+            .then(() => console.log("KUNIM tayyor!"))
+            .catch(error => console.log("Xatolik:", error));
+    });
+}
+</script>
+
 </body>
 </html>

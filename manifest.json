@@ -1,0 +1,11 @@
+{
+  "name": "KUNIM",
+  "short_name": "KUNIM",
+  "description": "Kundalik rejalashtirish va odatlarni kuzatish ilovasi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8f5",
+  "theme_color": "#eadcf5",
+  "orientation": "portrait"
+}
