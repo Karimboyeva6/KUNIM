@@ -1,0 +1,850 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --cream: #fff8f1;
+    --beige: #f3dfd2;
+    --peach: #edc6b5;
+    --lavender: #a889bd;
+    --purple: #73528c;
+    --dark: #38243e;
+    --white: #fffdfb;
+    --border: #eedbdc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #f9e8dd, #f5eaf4);
+    color: var(--dark);
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+    padding: 14px;
+    gap: 18px;
+}
+
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    background: linear-gradient(180deg, #fff9f5, #f0e2ed);
+    border: 1px solid white;
+    border-radius: 25px;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 20px #795b7020;
+}
+
+.logo {
+    text-align: center;
+    padding: 10px 0 30px;
+}
+
+.logo-icon {
+    font-size: 45px;
+    color: var(--purple);
+}
+
+.logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+nav {
+    display: grid;
+    gap: 9px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    padding: 13px 14px;
+    border-radius: 25px;
+    transition: .2s;
+}
+
+nav a:hover,
+nav a.active {
+    background: #e7d4ec;
+    color: var(--purple);
+}
+
+.sidebar-quote {
+    margin-top: auto;
+    padding: 22px 12px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    background: #f5e7ef;
+    border-radius: 25px;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 12px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.top h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 3vw, 38px);
+}
+
+.top p {
+    margin-top: 8px;
+    color: #806d7c;
+}
+
+.date {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 13px 18px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.card {
+    background: rgba(255, 253, 251, .88);
+    border: 1px solid white;
+    border-radius: 24px;
+    padding: 23px;
+    box-shadow: 0 5px 18px #78576b16;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.progress-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.circle {
+    width: 135px;
+    height: 135px;
+    min-width: 135px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--purple) 0%, #e8d6e5 0%);
+    position: relative;
+}
+
+.circle::before {
+    content: "";
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    background: var(--white);
+    border-radius: 50%;
+}
+
+.circle span {
+    position: relative;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.progress-line {
+    width: 190px;
+    max-width: 100%;
+    height: 9px;
+    background: #eddfeb;
+    border-radius: 20px;
+    margin-top: 13px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: var(--lavender);
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.inspiration {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(120deg, #f0e4f3, #fff0e8);
+}
+
+.inspiration span {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: var(--purple);
+}
+
+.inspiration p {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+}
+
+.middle {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.add-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px;
+    background: #fffaf8;
+    font-family: inherit;
+    color: var(--dark);
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--lavender);
+}
+
+button {
+    border: none;
+    background: var(--lavender);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+button:hover {
+    background: var(--purple);
+    transform: translateY(-1px);
+}
+
+.task-item,
+.goal-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #f0e3e2;
+}
+
+.task-item input[type="checkbox"],
+.goal-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--purple);
+    cursor: pointer;
+}
+
+.task-item span,
+.goal-item span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+.delete-btn {
+    padding: 6px 10px;
+    background: #f1dce2;
+    color: #84556b;
+}
+
+.delete-btn:hover {
+    background: #e9c1cf;
+}
+
+.prayer-card {
+    background: linear-gradient(145deg, #fffaf6, #f2e8f2);
+}
+
+.small-note {
+    font-size: 12px;
+    color: #927e8b;
+    margin: -8px 0 12px;
+}
+
+.prayer-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+.bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+}
+
+.diary-card textarea,
+.quran-card textarea {
+    height: 100px;
+    resize: vertical;
+    margin: 12px 0;
+}
+
+.reminder-card {
+    background: linear-gradient(140deg, #f0e5f4, #fff2e9);
+}
+
+.reminder-card p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.quran-card {
+    margin-top: 20px;
+}
+
+.status {
+    font-size: 12px;
+    color: var(--purple);
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 0 5px;
+    color: #907b8d;
+    font-size: 13px;
+}
+
+@media (max-width: 950px) {
+    .bottom {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .app {
+        flex-direction: column;
+        padding: 8px;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 14px;
+    }
+
+    .logo {
+        padding: 4px 0 12px;
+    }
+
+    .logo-icon {
+        font-size: 30px;
+    }
+
+    .logo h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    nav a {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    .sidebar-quote {
+        display: none;
+    }
+
+    main {
+        padding: 12px 3px;
+    }
+
+    .top {
+        align-items: flex-start;
+    }
+
+    .date {
+        font-size: 11px;
+        padding: 9px;
+    }
+
+    .summary,
+    .middle,
+    .bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-card {
+        gap: 15px;
+    }
+
+    .circle {
+        width: 105px;
+        height: 105px;
+        min-width: 105px;
+    }
+
+    .circle::before {
+        width: 80px;
+        height: 80px;
+    }
+
+    .circle span {
+        font-size: 22px;
+    }
+
+    .inspiration p {
+        font-size: 18px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .add-form {
+        flex-wrap: wrap;
+    }
+}
+/* Alohida bo'limlar ko'rinishi */
+main.single-page .card {
+    min-height: 0;
+    padding: 30px;
+}
+
+main.single-page .bottom,
+main.single-page .middle {
+    max-width: 850px;
+}
+
+main.single-page .card h3 {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+main.single-page textarea {
+    min-height: 130px;
+}
+
+main.single-page {
+    min-height: auto;
+}
+/* KUNIM tepadan chiqadigan eslatma */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #73528c;
+    color: white;
+    padding: 18px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0002;
+    z-index: 9999;
+    transform: translateY(-150%);
+    transition: transform 0.5s ease;
+}
+
+.toast.show {
+    transform: translateY(0);
+}
+.today-plan {
+    margin-top: 25px;
+    padding: 25px;
+    background: #fffafa;
+    border: 1px solid #eee1eb;
+    border-radius: 24px;
+}
+
+.today-plan h3 {
+    color: #60466f;
+    margin-bottom: 12px;
+}
+
+#homeTaskList p {
+    padding: 10px 14px;
+    margin: 8px 0;
+    background: #f7eef6;
+    border-radius: 12px;
+    color: #51445a;
+}
+
+#homeTaskSummary {
+    margin-top: 15px;
+    color: #9675a5;
+    font-weight: bold;
+}
+.habit-card {
+    margin-top: 20px;
+    padding: 24px;
+    background: #fffafa;
+    border: 1px solid #eee1eb;
+    border-radius: 22px;
+}
+
+.habit-card h3 {
+    color: #60466f;
+}
+
+.habit-card #habitList {
+    margin-top: 15px;
+}
+
+.habit-card #habitList p {
+    padding: 10px;
+    margin: 8px 0;
+    background: #f7eef6;
+    border-radius: 12px;
+    color: #51445a;
+}
+.focus-card {
+    margin-top: 20px;
+    padding: 25px;
+    background: #fffafa;
+    border: 1px solid #eee1eb;
+    border-radius: 22px;
+    text-align: center;
+}
+
+.focus-card h3 {
+    color: #60466f;
+}
+
+#timerDisplay {
+    font-size: 48px;
+    font-weight: bold;
+    color: #60466f;
+    margin: 25px 0;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.timer-buttons button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 12px;
+    background: #a987b8;
+    color: white;
+    cursor: pointer;
+}
+
+#timerStatus {
+    margin-top: 15px;
+    color: #9675a5;
+}
+/* Haftalik kalendar */
+.calendar-card {
+    margin-top: 20px;
+    padding: 25px;
+    background: #fffafa;
+    border: 1px solid #eee1eb;
+    border-radius: 22px;
+}
+
+.calendar-card h3 {
+    color: #60466f;
+    margin-bottom: 10px;
+}
+
+#weekDays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+    margin: 20px 0;
+}
+
+.week-day {
+    padding: 12px 4px;
+    text-align: center;
+    background: #f7eef6;
+    color: #60466f;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.week-day.active {
+    background: #a987b8;
+    color: white;
+}
+
+#weeklyTaskList p {
+    padding: 10px;
+    margin: 8px 0;
+    background: #f7eef6;
+    border-radius: 12px;
+    color: #51445a;
+}
+
+@media (max-width: 600px) {
+    #weekDays {
+        gap: 4px;
+    }
+
+    .week-day {
+        font-size: 12px;
+        padding: 10px 2px;
+    }
+}
+/* Kunlik motivatsiya */
+.motivation-card {
+    margin-top: 20px;
+    padding: 25px;
+    background: #fffafa;
+    border: 1px solid #eee1eb;
+    border-radius: 22px;
+    text-align: center;
+}
+
+.motivation-card h3 {
+    color: #60466f;
+    margin-bottom: 15px;
+}
+
+#dailyMotivation {
+    color: #80658e;
+    font-size: 17px;
+    line-height: 1.7;
+    font-style: italic;
+}
+/* Yaqin eslatmalar */
+.upcoming-card {
+    margin-top: 20px;
+    padding: 25px;
+    background: #fffafa;
+    border: 1px solid #eee1eb;
+    border-radius: 22px;
+}
+
+.upcoming-card h3 {
+    color: #60466f;
+    margin-bottom: 15px;
+}
+
+#upcomingReminders {
+    color: #80658e;
+    line-height: 1.8;
+}
+
+#upcomingReminders p {
+    padding: 10px 14px;
+    margin: 8px 0;
+    background: #f7eef6;
+    border-radius: 12px;
+}
+/* KUNIM yangi bosh sahifa dizayni */
+
+#home {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#home > .today-plan {
+    background: linear-gradient(135deg, #ffffff, #f4e8ff);
+    border-radius: 25px;
+    padding: 25px;
+}
+
+.habit-card,
+.focus-card,
+.calendar-card,
+.motivation-card,
+.upcoming-card {
+    border-radius: 24px;
+    box-shadow: 0 5px 20px rgba(117, 82, 140, 0.08);
+}
+
+.habit-card,
+.focus-card,
+.calendar-card,
+.motivation-card,
+.upcoming-card {
+    background: #fffaff;
+    border: 1px solid #eadcf5;
+}
+
+/* Telefon uchun */
+@media (max-width: 700px) {
+    #home {
+        width: 100%;
+    }
+
+    #home > .today-plan {
+        padding: 18px;
+    }
+
+    .middle {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}/* KUNIM — mobil ekran uchun */
+@media (max-width: 700px) {
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .app {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        padding: 8px;
+        gap: 12px;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+        border-radius: 22px;
+    }
+
+    .logo {
+        padding: 5px;
+    }
+
+    nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    nav a {
+        text-align: center;
+        padding: 10px 5px;
+    }
+
+    main, #home, .middle {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .summary,
+    .middle {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .add-form {
+        flex-wrap: wrap;
+    }
+
+    .add-form input {
+        min-width: 0;
+        width: 100%;
+    }
+}
+/* KUNIM — mobil pastki menyu */
+@media (max-width: 700px) {
+    .sidebar {
+        display: contents;
+    }
+
+    .logo,
+    .sidebar-quote {
+        display: none;
+    }
+
+    nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 5px;
+        padding: 10px;
+        background: #fffaff;
+        border-top: 1px solid #eadcf5;
+        box-shadow: 0 -4px 15px rgba(117, 82, 140, 0.10);
+    }
+
+    nav a {
+        flex: 0 0 auto;
+        padding: 10px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .app {
+        padding-bottom: 75px;
+    }
+
+    main {
+        width: 100%;
+        min-width: 0;
+    }
+}

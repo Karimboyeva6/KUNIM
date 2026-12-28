@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUNIM — Kunimni tartibga solaman</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">❀</div>
+            <h1>KUNIM</h1>
+            <p>Kunimni tartibga solaman ♡</p>
+        </div>
+
+        <nav class="mobile-nav">
+    <a href="#home" class="active">⌂ Bosh sahifa</a>
+    <a href="#calendar" onclick="document.getElementById('calendar').scrollIntoView({behavior: 'smooth'})">📅 Kalendar</a>
+    <a href="#tasks">☑ Vazifalar</a>
+    <a href="#profile">♙ Profil</a>
+</nav>
+
+        <div class="sidebar-quote">
+            Har kun — yangi imkoniyat ♡
+        </div>
+    </aside>
+
+    <main id="home">
+        <section class="card" id="profile">
+    <h2>👤 Mening profilim</h2>
+    <p>KUNIM — shaxsiy rejalashtirish makoningiz.</p>
+    <p>Bu yerda odatlaringiz, maqsadlaringiz va rejalaringizni kuzatishingiz mumkin.</p>
+</section>
+        <header class="top">
+            <div>
+                <h2>Assalomu alaykum! 🌸</h2>
+                <p>Bugun ham o‘z maqsadlaring sari qadam qo‘y!</p>
+            </div>
+            <div class="date" id="todayDate"></div>
+        </header>
+
+        <section class="summary">
+            <div class="card progress-card">
+                <div class="circle" id="progressCircle">
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div>
+                    <h3>Bugungi vazifalar</h3>
+                    <p id="progressText">0 / 0 bajarildi</p>
+                    <div class="progress-line">
+                        <div id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card inspiration">
+                <span>❝</span>
+                <p>Intiluvchanlik — muvaffaqiyat kaliti. ♡</p>
+            </div>
+        </section>
+        <section class="card today-plan">
+    <h3>🌸 Bugungi rejam</h3>
+    <p>Bugun bajarishingiz kerak bo‘lgan vazifalar:</p>
+    <div id="homeTaskList"></div>
+    <p id="homeTaskSummary">Hozircha vazifalar yo‘q.</p>
+</section>
+<section class="card habit-card">
+    <div class="section-heading">
+        <h3>🌱 Odatlarim</h3>
+    </div>
+
+    <p class="small-note">
+        Har kuni foydali odatlaringizni kuzatib boring.
+    </p>
+
+    <form id="habitForm" class="add-form">
+        <input
+            type="text"
+            id="habitInput"
+            placeholder="Yangi odat qo‘shish..."
+        >
+        <button type="submit">+ Qo‘shish</button>
+    </form>
+
+    <div id="habitList"></div>
+</section>
+<section class="card focus-card">
+    <h3>⏳ Diqqat taymeri</h3>
+    <p>Diqqatingizni bir joyga jamlang.</p>
+
+    <div id="timerDisplay">25:00</div>
+
+    <div class="timer-buttons">
+        <button id="startTimer">Boshlash</button>
+        <button id="pauseTimer">Pauza</button>
+        <button id="resetTimer">Qayta boshlash</button>
+    </div>
+
+    <p id="timerStatus">Ishlash vaqti</p>
+</section>
+<section class="card calendar-card" id="calendar">
+    <h3>📅 Haftalik kalendar</h3>
+    <p>Haftalik rejalaringizni tuzing.</p>
+
+    <div id="weekDays"></div>
+
+    <form id="weeklyForm" class="add-form">
+        <input type="text" id="weeklyTask"
+               placeholder="Haftalik vazifa...">
+
+        <button type="submit">+ Qo‘shish</button>
+    </form>
+
+    <div id="weeklyTaskList"></div>
+</section>
+<section class="card motivation-card">
+    <h3>🌸 Bugungi ilhom</h3>
+    <p id="dailyMotivation"></p>
+</section>
+<section class="card upcoming-card">
+    <h3>🔔 Yaqin eslatmalar</h3>
+    <div id="upcomingReminders">
+        Hozircha yaqin eslatmalar yo‘q.
+    </div>
+</section>
+
+        <section class="middle">
+            <div class="card tasks-card" id="tasks">
+                <div class="section-heading">
+                    <h3>☑ Bugungi reja</h3>
+                </div>
+
+                <form id="taskForm" class="add-form">
+                    <input id="taskInput" type="text" placeholder="Yangi vazifa yozing..." required>
+                    <button type="submit">+ Qo‘shish</button>
+                </form>
+
+                <div id="taskList"></div>
+            </div>
+
+            <div class="card prayer-card" id="prayer">
+                <h3>☾ Namoz vaqtlari</h3>
+                <p class="small-note">Namoz vaqtlarini o‘z hududingiz jadvali bilan tekshiring.</p>
+                <div class="prayer-row">
+    <span>Bomdod</span>
+    <input type="time" id="bomdod">
+</div>
+
+<div class="prayer-row">
+    <span>Peshin</span>
+    <input type="time" id="peshin">
+</div>
+
+<div class="prayer-row">
+    <span>Asr</span>
+    <input type="time" id="asr">
+</div>
+
+<div class="prayer-row">
+    <span>Shom</span>
+    <input type="time" id="shom">
+</div>
+
+<div class="prayer-row">
+    <span>Xufton</span>
+    <input type="time" id="xufton">
+</div>
+        </section>
+
+        <section class="bottom">
+            <div class="card diary-card" id="diary">
+                <h3>▤ Kundalik</h3>
+                <p>Bugun nimalar qildingiz?</p>
+                <textarea id="diaryInput" placeholder="Bugungi fikrlaringizni yozing..."></textarea>
+                <button id="saveDiary">Saqlash</button>
+                <p id="diaryStatus" class="status"></p>
+            </div>
+
+            <div class="card goals-card" id="goals">
+                <div class="section-heading">
+                    <h3>◎ Maqsadlarim</h3>
+                </div>
+                <form id="goalForm" class="add-form">
+                    <input id="goalInput" type="text" placeholder="Yangi maqsad..." required>
+                    <button type="submit">+ Yangi</button>
+                </form>
+                <div id="goalList"></div>
+            </div>
+
+            <div class="card reminder-card" id="reminder">
+    <h3>♧ Eslatmalarim</h3>
+
+    <input type="text" id="reminderText"
+        placeholder="Eslatma yozing...">
+
+    <input type="time" id="reminderTime">
+
+    <button id="newReminder">+ Eslatma qo‘shish</button>
+
+    <div id="reminderList"></div>
+</div>
+        </section>
+
+        <section class="card quran-card" id="quran">
+            <h3>♧ Qur’on va ma’naviyat</h3>
+            <p>Har kuni o‘qish va tafakkur uchun ozgina vaqt ajrating.</p>
+            <label>O‘qilayotgan sura yoki oyat:</label>
+<input type="text" id="quranProgress" placeholder="Masalan: Baqara surasi, 10-oyat">
+
+<label>Keyingi o‘qish eslatmasi:</label>
+<input type="text" id="quranReminder" placeholder="Masalan: Ertaga davom ettirish">
+
+<label>Eslatma vaqti:</label>
+<input type="time" id="quranReminderTime">
+            
+            <textarea id="quranInput" placeholder="Bugungi o‘qish rejangiz..."></textarea>
+            <button id="saveQuran">Saqlash</button>
+            <p id="quranStatus" class="status"></p>
+        </section>
+
+        <footer>KUNIM © 2026 · Har kun yangi imkoniyat ♡</footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
